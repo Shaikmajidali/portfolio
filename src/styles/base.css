@@ -1,0 +1,68 @@
+/* Theme tokens. Light is the default; dark applies when <html data-mode="dark">. */
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --bg: #F8F5F0;  --card: #FFFDFA;  --alt: #F1ECF7;  --soft: #EDE7F6;  --line: #E3DCD3;
+  /* section colours */
+  --s-cream: #F8F5F0; --s-lavender: #EDE7F6; --s-sage: #E7EEE7; --s-rose: #F5E3DF;
+  --s-peach: #FCEBDD; --s-beige: #F1EBE0;   --s-blue: #E5EBF3;
+  /* badge and card tints */
+  --t-lavender: #EDE7F6; --t-sage: #E7EEE7; --t-rose: #F5E3DF; --t-peach: #FCEBDD; --t-blue: #E5EBF3;
+  /* text and accent. --accent is a deeper shade of --purple so small text stays readable */
+  --text: #354052; --muted: #535D70; --purple: #8B79B8; --accent: #66548F; --accent-hover: #554579; --on-accent: #FFFFFF;
+  /* galaxy */
+  --star: #8B79B8; --nebula-a: rgb(139 121 184 / .26); --nebula-b: rgb(122 156 204 / .24); --nebula-c: rgb(232 170 150 / .22);
+  --shadow: 0 14px 34px -22px rgb(53 64 82 / .34);
+  --display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h: 72px;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #171629;  --card: #24213B;  --alt: #25213D;  --soft: #3A3055;  --line: #493A56;
+  --s-cream: #171629; --s-lavender: #25213D; --s-sage: #1F2A3D; --s-rose: #302744;
+  --s-peach: #2B2440; --s-beige: #1C1A31;   --s-blue: #263449;
+  --t-lavender: #3A3055; --t-sage: #2C4247; --t-rose: #493A56; --t-peach: #4B3A49; --t-blue: #31435E;
+  --text: #EAE5F2; --muted: #BCB5D0; --purple: #C5B5E8; --accent: #C5B5E8; --accent-hover: #D9CEF3; --on-accent: #171629;
+  --star: #EAE5F2; --nebula-a: rgb(139 100 200 / .30); --nebula-b: rgb(70 120 190 / .26); --nebula-c: rgb(170 100 150 / .18);
+  --shadow: 0 16px 38px -22px rgb(5 4 18 / .75);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.7 var(--body); overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.22; margin: 0; letter-spacing: -.015em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); text-wrap: balance; }
+p { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+dl, dd { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  position: relative; z-index: 1; width: 100%; max-width: 1168px; margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 40; background: var(--accent); color: var(--on-accent); padding: 8px 14px; }
+.skip:focus { top: 12px; }
+.center { text-align: center; }
+.section { position: relative; padding-block: clamp(68px, 8vw, 108px); overflow: clip; }
+
+/* Section tones: each sets its own background and a slightly lighter card colour in dark mode */
+.tone-cream { background: var(--s-cream); }
+.tone-lavender { background: var(--s-lavender); }
+.tone-sage { background: var(--s-sage); }
+.tone-rose { background: var(--s-rose); }
+.tone-peach { background: var(--s-peach); }
+.tone-beige { background: var(--s-beige); }
+.tone-blue { background: var(--s-blue); }
+:root[data-mode='dark'] .tone-lavender { --card: #302B4D; }
+:root[data-mode='dark'] .tone-sage { --card: #29364C; }
+:root[data-mode='dark'] .tone-rose { --card: #3B3052; }
+:root[data-mode='dark'] .tone-peach { --card: #362E4E; }
+:root[data-mode='dark'] .tone-blue { --card: #30405A; }
+
+/* Smooth theme change (View Transitions API; browsers without it switch immediately) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
